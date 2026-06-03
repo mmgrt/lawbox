@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>LAWBOX — a pocket universe you can ruin, beautifully</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-state="asleep">
+  <!-- The universe lives here. render.js draws; nobody else touches pixels. -->
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+
+  <!-- Faint vignette + grain so the void feels filmic, not flat. -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Now-playing nameplate: the current phenomenon's name. -->
+  <header id="nameplate">
+    <div id="phenomenon-name">an empty, sleeping cosmos</div>
+    <div id="phenomenon-sub">flip a law below. wake it up.</div>
+  </header>
+
+  <!-- Liveliness arc: gray &rarr; alive. -->
+  <div id="liveliness" title="how awake your universe is">
+    <div id="liveliness-track"><div id="liveliness-fill"></div></div>
+    <span id="liveliness-label">asleep</span>
+  </div>
+
+  <!-- Opens the Almanac of wonders. -->
+  <button id="almanac-btn" type="button" title="open the Almanac of wonders">&#10022; almanac</button>
+
+  <!-- Pin shelf: three constellations you can keep & recall. -->
+  <aside id="shelf" aria-label="constellation shelf">
+    <div class="shelf-title">shelf</div>
+    <div class="shelf-slots">
+      <button class="pin-slot" data-slot="0" type="button" aria-label="pinned slot 1"><span class="pin-empty">+</span></button>
+      <button class="pin-slot" data-slot="1" type="button" aria-label="pinned slot 2"><span class="pin-empty">+</span></button>
+      <button class="pin-slot" data-slot="2" type="button" aria-label="pinned slot 3"><span class="pin-empty">+</span></button>
+    </div>
+    <button id="pin-now" type="button" disabled>pin this state</button>
+  </aside>
+
+  <!-- Discovery banner: the grin moment. -->
+  <div id="discovery" class="hidden" aria-live="polite">
+    <div class="disc-kicker">&#10022; discovered</div>
+    <div id="discovery-name"></div>
+    <div id="discovery-praise"></div>
+  </div>
+
+  <!-- Cosmic Request: a soft, optional wish from the dark. -->
+  <div id="request"><span id="request-text"></span></div>
+
+  <!-- Toast: law unlocks, the-dark-is-pleased, locked-law nudges. -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- The Almanac: your collection of wonders + progress. -->
+  <aside id="almanac" aria-label="almanac of wonders">
+    <div class="almanac-head">
+      <h2>The Almanac</h2>
+      <button id="almanac-close" type="button" aria-label="close the almanac">&times;</button>
+    </div>
+    <div id="almanac-counts"></div>
+    <div id="almanac-grid"></div>
+    <div id="almanac-hint"></div>
+  </aside>
+
+  <!-- Law rail: built from LAWBOX.laws.defs by main.js. -->
+  <nav id="laws" aria-label="laws of this universe"></nav>
+
+  <footer id="hint">
+    <span>click a law to wield it &middot; up to <b>three</b> at once &middot; scroll a glowing law to push it harder &middot; click the void to scatter light</span>
+  </footer>
+
+  <!-- First-gesture curtain: lets us start audio + sets the mood. -->
+  <div id="curtain">
+    <div class="curtain-inner">
+      <h1 class="logo">LAW<span>BOX</span></h1>
+      <p class="tagline">You are not a player here.<br />You are the gravity, the hunger, the rules.</p>
+      <button id="open-box" type="button">open the box</button>
+      <p class="sub" id="curtain-sub">a pocket universe you can ruin, beautifully</p>
+    </div>
+  </div>
+
+  <!-- Contract load order: laws &rarr; sim &rarr; render &rarr; audio &rarr; main. Classic scripts, file:// safe. -->
+  <script src="laws.js" defer></script>
+  <script src="sim.js" defer></script>
+  <script src="render.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

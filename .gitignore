@@ -1,0 +1,30 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+.vscode/
+.idea/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Logs & temp
+*.log
+*.tmp
+tmp/
+.cache/
+
+# Local verification artifacts — screenshots & headless browser profiles
+# (LAWBOX is canvas-only; it ships no image assets, so ignoring these is safe.)
+*.png
+*.jpg
+*.jpeg
+*.gif
+/screenshots/
+*-edge-*/
+*-chrome-*/
